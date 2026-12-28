@@ -31,6 +31,14 @@ def _fetch_nav(code):
     return nav
 
 
+def nav_or_none(code):
+    """NAV history without any on-screen message, for the PDF."""
+    try:
+        return _fetch_nav(code)
+    except (requests.RequestException, KeyError, ValueError):
+        return None
+
+
 def nav_history(code, start=None, end=None):
     """NAV history, or None after telling the visitor why there is none."""
     try:

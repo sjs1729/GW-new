@@ -81,11 +81,11 @@ CSS = """
 .gw-kpis span { display:block; font-size:14px; color:#4C6156; }
 .gw-kpis b { font:700 24px/1.2 var(--display); color:var(--ink); overflow-wrap:anywhere; }
 
-/* label and share bars */
-.gw-shares { display:grid; gap:14px; }
-.gw-shares div { display:flex; justify-content:space-between; font-weight:600; }
-.gw-shares i { display:block; height:10px; border-radius:5px; background:#E8EBE0; margin-top:6px; overflow:hidden; }
-.gw-shares i::before { content:""; display:block; height:100%; width:var(--w); background:var(--green); border-radius:5px; }
+/* key beside the doughnut */
+.gw-mix { display:grid; gap:2px; }
+.gw-mix div { display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1px solid #E3E7DB; }
+.gw-mix i { width:12px; height:12px; border-radius:3px; flex:none; }
+.gw-mix b { margin-left:auto; font-variant-numeric:tabular-nums; }
 
 /* tables: rows on wide screens, stacked cards on phones */
 .gw-table { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid #D3D9CB;
@@ -279,10 +279,25 @@ def kpis(items):
         f"<div><span>{escape(k)}</span><b>{escape(str(v))}</b></div>" for k, v in items) + "</div>")
 
 
-def shares(items):
-    st.html('<div class="gw-shares">' + "".join(
-        f'<section><div><span>{escape(k)}</span><span>{v:.2f}%</span></div>'
-        f'<i style="--w:{min(max(v, 0), 100)}%"></i></section>' for k, v in items) + "</div>")
+MIX = ["#2F7D32", "#2F6DB5", "#C7661A", "#E0B12E", "#7A4E9E", "#8FA398"]
+
+
+def doughnut(items, label, value):
+    """Asset mix as a doughnut, with a figure in the middle. items: [(name, percent, colour)]."""
+    import plotly.graph_objects as go
+
+    fig = go.Figure(go.Pie(
+        labels=[k for k, _, _ in items], values=[v for _, v, _ in items], hole=0.66, sort=False, direction="clockwise",
+        marker=dict(colors=[c for _, _, c in items], line=dict(color="#fff", width=2)), textinfo="none",
+        customdata=[f"{v:.2f}%" for _, v, _ in items], hovertemplate="%{label}: %{customdata}<extra></extra>"))
+    fig.update_layout(
+        height=270, margin=dict(l=0, r=0, t=6, b=6), paper_bgcolor="rgba(0,0,0,0)", showlegend=False,
+        font=dict(family="Barlow, sans-serif", color="#10231B"), hoverlabel=dict(bgcolor="#0B1F17", font_color="#fff"),
+        annotations=[dict(text=escape(label), showarrow=False, yshift=17, font=dict(size=15, color="#4C6156")),
+                     dict(text=f"<b>{escape(value)}</b>", showarrow=False, yshift=-7, font=dict(size=22))])
+    st.plotly_chart(fig, width="stretch", theme=None, config={"displayModeBar": False})
+    st.html('<div class="gw-mix">' + "".join(
+        f'<div><i style="background:{c}"></i><span>{escape(k)}</span><b>{v:.2f}%</b></div>' for k, v, c in items) + "</div>")
 
 
 def table(df, total=False):
@@ -294,22 +309,27 @@ def table(df, total=False):
     st.html(f'<table class="gw-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
 
 
-def heat_map(changes):
-    """changes: Series of daily % moves indexed by date, oldest first."""
-    def colour(v):
-        steps = [(-1, "#F08A83"), (-0.25, "#F6B3AE"), (0, "#FADAD7"), (0.25, "#DDF0D3"), (1, "#B5DFA3")]
-        return next((c for limit, c in steps if v < limit), "#8CCB74")
+def heat_colour(v):
+    steps = [(-1, "#F08A83"), (-0.25, "#F6B3AE"), (0, "#FADAD7"), (0.25, "#DDF0D3"), (1, "#B5DFA3")]
+    return next((c for limit, c in steps if v < limit), "#8CCB74")
 
-    cells = "".join(f"<b>{d}</b>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri"))
+
+def heat_weeks(changes):
+    """Daily % moves (oldest first) grouped as [{weekday: (day, move)}, ...]."""
     weeks = {}
     for day, v in changes.items():
         if day.weekday() < 5 and pd.notna(v):
             weeks.setdefault(day.isocalendar()[:2], {})[day.weekday()] = (day, v)
-    for week in weeks.values():
+    return list(weeks.values())
+
+
+def heat_map(changes):
+    cells = "".join(f"<b>{d}</b>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri"))
+    for week in heat_weeks(changes):
         for wd in range(5):
             if wd in week:
                 day, v = week[wd]
-                cells += f'<div style="background:{colour(v)}">{v:+.2f}%<small>{day.day} {day:%b}</small></div>'
+                cells += f'<div style="background:{heat_colour(v)}">{v:+.2f}%<small>{day.day} {day:%b}</small></div>'
             else:
                 cells += '<div style="background:#E8EBE0"></div>'
     st.html(f'<div class="gw-heat">{cells}</div>')
