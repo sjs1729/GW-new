@@ -1,0 +1,11 @@
+[theme]
+base = "light"
+primaryColor = "#2F7D32"
+backgroundColor = "#F4F5EF"
+secondaryBackgroundColor = "#E8EBE0"
+textColor = "#10231B"
+borderColor = "#D3D9CB"
+baseRadius = "12px"
+buttonRadius = "full"
+font = "Barlow:https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap"
+headingFont = "'Barlow Condensed':https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700&display=swap"
