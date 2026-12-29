@@ -1,14 +1,13 @@
 """SIP, STP and SWP maths. No Streamlit here."""
 import datetime as dt
 
-import numpy as np
 import pandas as pd
 from scipy import optimize
 
-# Trading days between transactions
+# Trading days in a year, and between transactions
+YEAR_DAYS = 252
 STP_DAYS = {"Monthly": 21, "Fortnightly": 10, "Weekly": 5, "Daily": 1}
-# NOTE: 126 trading days is about six months; a true quarter is 63.
-SWP_DAYS = {"Monthly": 21, "Fortnightly": 10, "Quarterly": 126, "Annually": 252}
+SWP_DAYS = {"Monthly": 21, "Fortnightly": 10, "Quarterly": 63, "Annually": 252}
 # Suggested withdrawal as a share of the corpus (6% a year)
 SWP_SHARE = {"Monthly": 0.005, "Fortnightly": 0.0025, "Quarterly": 0.015, "Annually": 0.06}
 
@@ -73,17 +72,18 @@ def sip_backtest(nav, sip, step_up, today=None):
 
 
 def swp(nav, corpus, withdrawal, every, annual_increase, today=None):
-    """Withdraw a fixed amount every N trading days. annual_increase is a fraction."""
+    """Withdraw a fixed amount every N trading days, raised once a year. annual_increase is a fraction."""
     today = today or dt.date.today()
     rows = []
-    done = 0
+    first_withdrawal = withdrawal
     for n, (day, price) in enumerate(nav["Nav"].items(), start=1):
         units_sold = paid = gains = flow = days = 0
         if n == 1:
-            first_day, first_price = day, price
+            first_price = price
             units, value = corpus / price, corpus
             flow, days = -corpus, (today - day).days
         if n % every == 0:
+            withdrawal = first_withdrawal * (1 + annual_increase) ** ((n - 1) // YEAR_DAYS)
             if withdrawal > value:
                 units_sold, paid = units, round(units * price, 0)
             else:
@@ -91,9 +91,6 @@ def swp(nav, corpus, withdrawal, every, annual_increase, today=None):
             units -= units_sold
             flow, days = paid, (today - day).days
             gains = units_sold * (price - first_price)
-            done += 1
-            if done % 12 == 0:
-                withdrawal *= 1 + annual_increase
         if value > 0:
             value = round(units * price, 0)
             rows.append((day, paid, value, flow, days, gains, financial_year(day)))
