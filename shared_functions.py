@@ -58,7 +58,7 @@ def get_mf_perf():
     df['SCHEME_TYPE'] = df['CATEGORY'].apply(lambda x: x.split(":")[0].strip())
     df['SCHEME_CATEGORY'] = df['CATEGORY'].apply(lambda x: x.split(":")[1].strip())
 
-    df['LAUNCH DATE'] = pd.to_datetime(df['LAUNCH DATE'],dayfirst=False)
+    df['LAUNCH DATE'] = pd.to_datetime(df['LAUNCH DATE'],dayfirst=True)
     df['AGE'] = df['LAUNCH DATE'].apply(lambda x: (tday - x).days)
 
     #st.write(df_mapping.dtypes)
