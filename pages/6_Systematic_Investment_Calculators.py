@@ -1,4 +1,6 @@
 import datetime as dt
+import re
+from functools import partial
 
 import pandas as pd
 import streamlit as st
@@ -6,6 +8,7 @@ import streamlit as st
 import ui
 from core import calculators as calc
 from core.funds import load_funds, nav_history
+from core.plan_pdf import sip_pdf, stp_pdf, swp_pdf
 from shared_functions import display_amount
 
 STP_SOURCE_CATEGORIES = ["Equity Savings", "Balanced Advantage", "Arbitrage", "Conservative"]
@@ -38,6 +41,16 @@ def launched_before(day):
     return funds[funds["LAUNCH DATE"] < pd.Timestamp(day) - pd.Timedelta(days=1)]
 
 
+def save_plan(kind, build, *args):
+    """Name box and PDF button. The figures are fixed now, because the PDF is only built when clicked."""
+    with ui.card(f"save_{kind}"):
+        a, b = st.columns(2, vertical_alignment="bottom")
+        name = a.text_input("Name on the PDF (optional)", key=f"{kind}_name", max_chars=60, placeholder="Client name")
+        file = "_".join(filter(None, [kind.upper(), "Plan", re.sub(r"\W+", "_", name).strip("_")]))
+        b.download_button("Download plan (PDF)", partial(build, name, *args), f"{file}.pdf", "application/pdf",
+                          icon=":material/download:", type="primary", width="stretch", on_click="ignore", key=f"{kind}_pdf")
+
+
 sip_tab, stp_tab, swp_tab = st.tabs(["SIP", "STP", "SWP"], on_change="rerun", key="calculator")
 
 with sip_tab:
@@ -57,6 +70,7 @@ with sip_tab:
             ("You invest", display_amount(invested)), ("Growth", display_amount(value - invested))])
         ui.money_chart(plan, "Months", 300)
 
+    test = None
     if st.toggle("Test this SIP on a real fund", key="sip_test"):
         left, right = st.columns(2, gap="large")
         with left:
@@ -68,12 +82,15 @@ with sip_tab:
             ui.section("What would have happened")
             nav = nav_history(code, begin, end) if code and sip_tab.open and sip else None
             if nav is not None:
-                r = calc.sip_backtest(nav, sip, step_up)
+                r = calc.sip_backtest(nav, sip, step_up, end)
                 ui.result_panel("Value at the end", display_amount(r["value"]), [
                     ("Invested", display_amount(r["invested"])),
                     ("Gain", display_amount(r["value"] - r["invested"])),
                     ("Yearly return (XIRR)", ui.show(r["xirr"], "%"))])
                 ui.money_chart(r["history"], height=300)
+                test = {**r, "fund": funds.at[code, "SCHEMES"], "begin": begin, "end": end}
+    if sip:
+        save_plan("sip", sip_pdf, sip, years, step_up, expected, plan, test)
 
 with stp_tab:
     left, right = st.columns(2, gap="large")
@@ -101,7 +118,7 @@ with stp_tab:
             src = nav_history(source, begin, end)
             dst = nav_history(target, begin, end) if src is not None else None
             if dst is not None:
-                r = calc.stp(src, dst, amount, transfer, every)
+                r = calc.stp(src, dst, amount, transfer, every, end)
                 ui.result_panel("Value at the end", display_amount(r["value"]), [
                     ("Invested", display_amount(amount)),
                     ("Yearly return (XIRR)", ui.show(r["xirr"], "%")),
@@ -111,6 +128,8 @@ with stp_tab:
                 ui.money_chart(r["history"][["Total", "Source", "Target"]], height=360)
                 st.caption(f"Source fund {ui.show(r['source_xirr'], '%')} a year, "
                            f"target fund {ui.show(r['target_xirr'], '%')} a year.")
+                save_plan("stp", stp_pdf, amount, transfer, how_often, begin, end, funds.at[source, "SCHEMES"],
+                          funds.at[target, "SCHEMES"], r)
         elif not (source and target):
             st.info("No matching funds for this start date. Try a later one.")
 
@@ -133,12 +152,13 @@ with swp_tab:
         if swp_tab.open and code:
             nav = nav_history(code, begin, end)
             if nav is not None:
-                r = calc.swp(nav, corpus, withdrawal, calc.SWP_DAYS[how_often], increase / 100)
+                r = calc.swp(nav, corpus, withdrawal, calc.SWP_DAYS[how_often], increase / 100, end)
                 ui.result_panel("Balance at the end", display_amount(r["balance"]), [
                     ("Total withdrawn", display_amount(r["withdrawn"])),
                     ("Capital gains", display_amount(r["gains"])),
                     ("Yearly return (XIRR)", ui.show(r["xirr"], "%"))])
                 ui.money_chart(r["history"][["Balance"]], height=300)
+                save_plan("swp", swp_pdf, corpus, withdrawal, how_often, increase, begin, end, funds.at[code, "SCHEMES"], r)
     if r:
         ui.section("Year by year")
         rows = [(f"FY{y}", *(display_amount(v) for v in row)) for y, row in
