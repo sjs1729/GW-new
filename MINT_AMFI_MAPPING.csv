@@ -233,7 +233,7 @@
 236,Bandhan Liquid Fund Reg (G),108690,BANDHAN LIQUID Fund
 237,Bandhan Long Term Fund Reg (G),152518,BANDHAN LONG TERM FUND
 238,Bandhan Medium Term Fund Reg (G),108728,Bandhan Medium Term Fund
-240,Bandhan Medium to Long Term Fund (G),108768,Bandhan Medium to Long Term Fund
+240,Bandhan Medium to Long Term Fund (G),108765,Bandhan Medium to Long Term Fund
 241,Bandhan Mid cap Fund Reg (G),150402,BANDHAN MID CAP FUND
 242,Bandhan Money Market Fund Reg (G),108756,Bandhan Money Market Fund
 243,Bandhan Multi Asset Allocation Fund Reg (G),152326,BANDHAN MULTI ASSET ALLOCATION FUND
@@ -321,7 +321,7 @@
 325,Baroda BNP Paribas Mid cap Fund Reg (G),150209,Baroda BNP Paribas Mid Cap Fund
 326,Baroda BNP Paribas Money Market Fund (G),147382,Baroda BNP Paribas Money Market Fund
 327,Baroda BNP Paribas Multi Asset Active FoF Reg (G),153548,Baroda BNP Paribas Multi Asset Active Fund of Funds
-328,Baroda BNP Paribas Multi Asset Fund Reg (G),150863,Baroda BNP Paribas Multi Asset Allocation Fund
+328,Baroda BNP Paribas Multi Asset Allocation Fund Reg (G),150863,Baroda BNP Paribas Multi Asset Allocation Fund
 329,Baroda BNP Paribas Multi Cap Fund (G),102020,Baroda BNP Paribas Multi Cap Fund
 330,Baroda BNP Paribas NIFTY 50 Index Fund Reg (G),152331,Baroda BNP Paribas Nifty 50 Index Fund
 331,Baroda BNP Paribas Nifty Midcap 150 Index Fund Reg (G),153001,Baroda BNP Paribas Nifty Midcap 150 Index Fund
@@ -495,7 +495,7 @@
 499,Franklin India Income Plus Arbitrage Active FoF (G),132987,Franklin India Income Plus Arbitrage Active Fund of Funds
 500,Franklin India Large & Mid cap Fund (G),102883,Franklin India Large & Mid Cap Fund
 501,Franklin India Large Cap Fund (G),100471,Franklin India Large Cap Fund
-502,Franklin India Liquid Fund Super Ins (G),100538,Franklin India Liquid Fund
+502,Franklin India Liquid Fund Super Ins (G),100546,Franklin India Liquid Fund
 503,Franklin India Long Term Fund Reg (G),153104,Franklin India Long Term Fund
 504,Franklin India Medium to Long Term Fund Reg (G),152853,Franklin India Medium to Long Term Fund
 505,Franklin India Mid Cap Fund (G),100473,Franklin India Mid Cap Fund
@@ -814,7 +814,7 @@
 821,Invesco India Manufacturing Fund Reg (G),152758,Invesco India Manufacturing Fund
 822,Invesco India Medium Term Fund Reg (G),149012,Invesco India Medium Term Fund
 823,Invesco India Mid cap Fund (G),105503,Invesco India Mid Cap Fund
-825,Invesco India Money Market Fund (G),112120,Invesco India Money Market Fund
+825,Invesco India Money Market Fund (G),112123,Invesco India Money Market Fund
 826,Invesco India Multi Asset Allocation Fund Reg (G),153046,Invesco India Multi Asset Allocation Fund
 827,Invesco India Multicap Fund (G),107353,Invesco India Multi Cap Fund
 828,Invesco India Nifty Bank Index Fund (G),154344,Invesco India Nifty Bank Index Fund
@@ -831,7 +831,7 @@
 840,Invesco India Smallcap Fund Reg (G),145139,Invesco India Small Cap Fund
 841,Invesco India Technology Fund Reg (G),152862,Invesco India Technology Fund
 842,Invesco India Ultra Short Term Fund (G),114359,Invesco India Ultra Short Term Fund
-844,Invesco India Ultra Short to Short Term Fund (G),104728,Invesco India Ultra Short to Short Term Fund
+844,Invesco India Ultra Short to Short Term Fund (G),104726,Invesco India Ultra Short to Short Term Fund
 845,ITI Arbitrage Fund (G),147618,ITI Arbitrage Fund
 846,ITI Balanced Advantage Fund (G),147787,ITI Balanced Advantage Fund
 847,ITI Banking and PSU Debt Fund Reg (G),148535,ITI Banking & PSU Debt Fund
@@ -1172,7 +1172,7 @@
 1185,Nippon India BSE Sensex Next 30 Index Fund (G),153566,Nippon India BSE Sensex Next 30 Index Fund
 1188,Nippon India Consumption Fund (G),102751,Nippon India Consumption Fund
 1189,Nippon India Corporate Bond Fund (G),100856,Nippon India Corporate Bond Fund
-1190,Nippon India Credit Risk Fund (G),148258,Nippon India Credit Risk Fund (Existing Number of Segregated Portfolios - 1)
+1190,Nippon India Credit Risk Fund (G),112938,Nippon India Credit Risk Fund (Existing Number of Segregated Portfolios - 1)
 1191,Nippon India CRISIL IBX AAA Financial Services Dec 2026 Index Fund Reg (G),152994,Nippon India CRISIL - IBX AAA Financial Services - Dec 2026 Index Fund
 1192,Nippon India CRISIL IBX AAA Financial Services Jan 2028 Index Fund Reg (G),152998,Nippon India CRISIL - IBX AAA Financial Services - Jan 2028 Index Fund
 1193,Nippon India CRISIL-IBX Financial Services 3-6 Months Debt Index Fund (G),154274,Nippon India CRISIL-IBX Financial Services 3-6 Months Debt Index Fund
@@ -1351,7 +1351,7 @@
 1370,SBI Flexi Cap Fund Reg (G),103215,SBI FLEXICAP FUND
 1371,SBI Floating Interest Rates Fund Reg (G),148543,SBI Floating Interest Rates Fund
 1372,SBI Focused Fund Reg (G),102756,SBI FOCUSED FUND
-1373,SBI Gilt Fund Reg (G),101934,SBI GILT FUND
+1373,SBI Gilt Fund Reg (G),101001,SBI GILT FUND
 1376,SBI Gold Fund Reg (G),115676,SBI GOLD FUND
 1377,SBI Healthcare Opportunities Fund Reg (G),102823,SBI HEALTHCARE OPPORTUNITIES FUND
 1378,SBI Income Plus Arbitrage Active FoF (G),153500,SBI Income Plus Arbitrage Active FOF
@@ -1657,3 +1657,129 @@
 1680,WhiteOak Capital Quality Equity Fund Reg (G),153190,WhiteOak Capital Quality Equity Fund
 1681,WhiteOak Capital Special Opportunities Fund Reg (G),152643,WhiteOak Capital Special Opportunities Fund
 1682,WhiteOak Capital Ultra Short Term Fund (G),147307,WhiteOak Capital Ultra Short Term Fund
+2001,360 ONE Balanced Hybrid Fund Reg (G),152075,360 ONE Balanced Hybrid Fund
+2002,360 One Dynamic Term Fund Reg (G),122612,360 ONE Dynamic Term Fund
+2003,360 One ELSS Tax Saver Nifty 50 Index Fund Reg (G),151164,360 ONE ELSS Tax Saver Nifty 50 Index Fund
+2004,360 One Flexi Cap Fund Reg (G),151799,360 ONE Flexicap Fund
+2005,360 One Focused Fund (G),131578,360 ONE Focused Fund
+2006,360 One Liquid Fund Reg (G),125259,360 ONE Liquid Fund
+2007,360 ONE Multi Asset Allocation Fund (G),153772,360 ONE Multi Asset Allocation Fund
+2008,360 ONE Overnight Fund Reg (G),153700,360 ONE Overnight Fund
+2009,360 One Quant Fund Reg (G),149317,360 ONE QUANT FUND
+2010,Aditya Birla SL BSE Total Market Index Fund (G),154772,Aditya Birla Sun Life BSE Total Market Index Fund
+2011,Aditya Birla SL US Treasury 1-3 year Bond E T F FoF Reg (G),152142,Aditya Birla Sun Life US Treasury 1-3 Year Bond ETFs Passive FOF
+2012,Aditya Birla SL US Treasury 3-10 year Bond E T F FoF Reg (G),152147,Aditya Birla Sun Life US Treasury 3-10 Year Bond ETFs Passive FOF
+2013,Axis Banking & PSU Debt (G),117446,Axis Banking and PSU Debt Fund
+2014,Axis Childrens Fund Reg (Lock in) (G),135766,Axis Children's Fund
+2015,Axis CRISIL-IBX Financial Services 3-6 Months Debt Index Fund (G),153880,Axis CRISIL-IBX Financial Services 3-6 Months Debt Index Fund
+2016,Axis Income Plus Arbitrage Active FOF (G),147890,Axis Income Plus Arbitrage Omni FOF
+2017,Axis Nifty Capital Markets Index Fund (G),154349,Axis Nifty Capital Markets Index Fund
+2018,Axis US Specific Treasury Dynamic Debt Passive E T F FoF Reg (G),152239,Axis US Specific Treasury Dynamic Debt Passive FOF
+2019,Bandhan Short Term Fund Reg (G),108768,Bandhan Short Term Fund
+2020,Canara Robeco Aggressive Hybrid Fund Reg (G),106166,Canara Robeco Aggressive Hybrid Fund
+2021,Canara Robeco Conservative Hybrid Fund Reg (G),100601,Canara Robeco Conservative Hybrid Fund
+2022,Canara Robeco Consumption Fund Reg.plan (G),112152,Canara Robeco Consumption Fund
+2023,Canara Robeco Corporate Bond Fund Reg (G),126687,Canara Robeco Corporate Bond Fund
+2024,Canara Robeco Dynamic Term Fund Reg (G),111962,Canara Robeco Dynamic Term Fund
+2025,Canara Robeco ELSS Tax Saver Fund Reg (G),111722,Canara Robeco ELSS - Tax Saver Fund
+2026,Canara Robeco Flexi Cap Fund (G),101922,Canara Robeco Flexi Cap Fund
+2027,Canara Robeco Gilt Fund Reg (G),100597,Canara Robeco Gilt Fund
+2028,Canara Robeco Infrastructure Fund Reg (G),103390,Canara Robeco Infrastructure Fund
+2029,Canara Robeco Large and Mid cap Fund Reg (G),102920,Canara Robeco Large and Mid Cap Fund
+2030,Canara Robeco Large Cap Fund (G),113221,Canara Robeco Large Cap Fund
+2031,Canara Robeco Liquid Fund Reg plan (G),109353,Canara Robeco Liquid Fund
+2032,Canara Robeco Medium to Long Term Fund Reg (G),101588,Canara Robeco Medium To Long Term Fund
+2033,Canara Robeco Overnight Fund (G),147534,Canara Robeco Overnight Fund
+2034,Canara Robeco Short Term Fund Reg (G),115077,Canara Robeco Short Term Fund
+2035,Canara Robeco Small Cap Fund Reg (G),146127,Canara Robeco Small Cap Fund
+2036,Canara Robeco Ultra Short Term Fund Reg.plan (G),109371,Canara Robeco Ultra Short Term Fund
+2037,Canara Robeco Ultra Short to Short Term Fund Reg (G),102913,Canara Robeco Ultra Short to Short Term Fund
+2038,Edelweiss BHARAT Bond E T F FOF April 2032 (G),149399,BHARAT Bond ETF FOF - April 2032
+2039,Edelweiss BHARAT Bond E T F FOF April 2033 Reg (G),150991,BHARAT Bond ETF FOF - April 2033
+2040,Edelweiss BHARAT Bond FOF April 2030 (G),147854,Bharat Bond FOF - April 2030
+2041,Edelweiss BHARAT Bond FOF April 2031 (G),148452,BHARAT Bond FOF- April 2031
+2042,Edelweiss Income Plus Arbitrage Active FoF (G),153713,Edelweiss Income Plus Arbitrage Omni Fund of Funds
+2043,HDFC Developed World Overseas Equity Passive FOF Reg (G),149181,HDFC Developed World Overseas Equity Passive FOF
+2044,HDFC Gold Silver Passive FoF (G),154356,HDFC GOLD SILVER PASSIVE FOF
+2045,HDFC Income Plus Arbitrage Omni FoF (G),154261,HDFC INCOME PLUS ARBITRAGE OMNI FOF
+2046,HDFC Innovation Fund (G),153619,HDFC INNOVATION FUND
+2047,HSBC Short Term Fund Reg (G),151065,HSBC Short Term Fund
+2048,HSBC Small Cap Fund Reg (G),151133,HSBC Small Cap Fund
+2049,HSBC Ultra Short Term Fund Reg (G),147907,HSBC Ultra Short Term Fund
+2050,ICICI Pru BHARAT 22 FOF,143904,ICICI Prudential BHARAT 22 FOF
+2051,ICICI Pru BSE Sensex Index Fund Reg (G),141839,ICICI Prudential BSE Sensex Index Fund
+2052,ICICI Pru Dynamic Asset Allocation Passive FoF (G),154662,ICICI Prudential Dynamic Asset Allocation Passive FOF
+2053,ICICI Pru Equity Savings Fund (G),133051,ICICI Prudential Equity Savings Fund
+2054,ICICI Pru Global Stable Equity Reg (G),123651,ICICI Prudential Global Stable Equity Fund (FOF)
+2055,ICICI Pru India Opportunities Fund (G),145896,ICICI Prudential India Opportunities Fund
+2056,ICICI Pru Life Cycle Fund 2031 (G),154563,ICICI Prudential Life Cycle Fund 2031
+2057,ICICI Pru Life Cycle Fund 2036 (G),154577,ICICI Prudential Life Cycle Fund 2036
+2058,ICICI Pru Life Cycle Fund 2041 (G),154579,ICICI Prudential Life Cycle Fund 2041
+2059,ICICI Pru Manufacturing Fund Reg (G),145077,ICICI Prudential Manufacturing Fund
+2060,ICICI Pru Nifty 50 Index Fund Reg (G),101349,ICICI Prudential Nifty 50 Index Fund
+2061,Kotak Floating Interest Rates Fund (G),147266,Kotak Floating Interest Rates Fund
+2062,Kotak Gilt Investement (G),100265,Kotak Gilt Fund
+2063,Kotak Global Innovation Overseas Equity Omni FOF Reg (G),149056,Kotak Global Innovation Overseas Equity Active FOF
+2064,Kotak International REIT Overseas Equity Omni FOF Reg (G),148645,Kotak International REIT Overseas Equity Active FOF
+2065,Kotak Money Market Fund Reg (G),101893,Kotak Money Market Fund
+2066,Kotak Short Term Fund (G),101373,Kotak Short Term Fund
+2067,Mirae Asset ESG Sector Leaders FoF Reg (G),148576,Mirae Asset Nifty 100 ESG Sector Leaders Fund of Fund
+2068,Motilal Oswal BSE Clean Environment Index Fund (G),154365,Motilal Oswal BSE Clean Environment Index Fund
+2069,Motilal Oswal BSE Enhanced Value Index Fund Reg (G),150519,Motilal Oswal BSE Enhanced Value Index Fund
+2070,Motilal Oswal BSE Financials ex Bank 30 Index Fund Reg (G),150444,Motilal Oswal BSE Financials ex Bank 30 Index Fund
+2071,Motilal Oswal BSE Low Volatility Index Fund Reg (G),149920,Motilal Oswal BSE Low Volatility Index Fund
+2072,Motilal Oswal BSE Midcap 150 Momentum 30 Index Fund (G),154378,Motilal Oswal BSE Midcap 150 Momentum 30 Index Fund
+2073,Motilal Oswal BSE Quality Index Fund Reg (G),150522,Motilal Oswal BSE Quality Index Fund
+2074,Motilal Oswal Business Cycle Fund Reg (G),152794,Motilal Oswal Business Cycle Fund
+2075,Motilal Oswal Large Cap Fund Reg (G),152352,Motilal Oswal Large Cap Fund
+2076,Motilal Oswal Liquid Fund (G),145946,Motilal Oswal Liquid Fund
+2077,Motilal Oswal Manufacturing Fund Reg (G),152763,Motilal Oswal Manufacturing Fund
+2078,Motilal Oswal Midcap Fund Reg (G),127039,Motilal Oswal Midcap Fund
+2079,Motilal Oswal Multi Asset Passive Fund of Fund Reg (G),148748,Motilal Oswal Multi Asset Passive Fund of Fund
+2080,Motilal Oswal Multi Cap Fund Reg (G),152650,Motilal Oswal Multi Cap Fund
+2081,Motilal Oswal Multi Factor Passive FoF (G),154238,Motilal Oswal Multi Factor Passive Fund of Funds
+2082,Motilal Oswal Nasdaq 100 FOF (G),145551,Motilal Oswal Nasdaq 100 Fund of Fund
+2083,Motilal Oswal Nifty 200 Momentum 30 Index Fund Reg (G),149799,Motilal Oswal Nifty 200 Momentum 30 Index Fund
+2084,Navi Nifty Midcap 150 Index Fund Reg (G),149893,Navi Nifty Midcap 150 Index Fund
+2085,Navi US Nasdaq 100 FoF Reg (G),149911,Navi NASDAQ100 US Specific Equity Passive FOF
+2086,NAVI US Total Stock Market FoF Reg (G),149831,Navi Total Stock Market US Specific Equity Passive FoF
+2087,Nippon India Aggressive Hybrid Fund (G),112936,Nippon India Aggressive Hybrid Fund (Existing Number of Segregated Portfolios - 2)
+2088,Nippon India Conservative Hybrid Fund (G),102172,Nippon India Conservative Hybrid Fund (Existing number of Segregated Portfolios - 1)
+2089,Nippon India Equity Savings Fund Reg (G),134593,Nippon India Equity Savings Fund (Existing number of Segregated Portfolios - 2)
+2090,Nippon India Medium Term Fund (G),130037,Nippon India Medium Term Fund (Existing Number of Segregated Portfolios - 1)
+2091,Nippon India Vision Large & Mid cap Fund (G),100380,Nippon India Vision Large & Mid Cap Fund
+2092,Old Bridge Arbitrage Fund (G),153977,Old Bridge Arbitrage Fund
+2093,Old Bridge Flexi Cap Fund (G),154226,Old Bridge Flexi Cap Fund
+2094,Old Bridge Focused Fund Reg (G),152361,Old Bridge Focused Fund
+2095,PGIM India Aggressive Hybrid Equity Fund Reg (G),138382,PGIM India Aggressive Hybrid Equity Fund
+2096,PGIM India Arbitrage Fund Reg (G),138876,PGIM India Arbitrage Fund
+2097,PGIM India Balanced Advantage Fund Reg (G),148657,PGIM India Balanced Advantage Fund
+2098,PGIM India Corporate Bond Fund Reg (G),138318,PGIM India Corporate Bond Fund
+2099,PGIM India CRISIL IBX Gilt Index Apr 2028 Fund Reg (G),151404,PGIM India CRISIL IBX Gilt Index - Apr 2028 Fund
+2100,PGIM India Dynamic Term Fund (G),116485,PGIM India Dynamic Term Fund
+2101,PGIM India ELSS Tax Saver Fund Regular (G),135598,PGIM India ELSS Tax Saver Fund
+2102,PGIM India Emerging Markets Equity FoF (G),138453,PGIM India Emerging Markets Equity Fund of Fund
+2103,PGIM India Equity Savings Fund Reg (G),138372,PGIM India Equity Savings Fund
+2104,PGIM India Flexi Cap Fund (G),133836,PGIM India Flexi Cap Fund
+2105,PGIM India Gilt Fund Reg (G),138470,PGIM India Gilt Fund
+2106,PGIM India Global Equity Opportunities FoF (G),138523,PGIM India Global Equity Opportunities Fund of Fund
+2107,PGIM India Global Select Real Estate Securities FoF Reg (G),149299,PGIM India Global Select Real Estate Securities Fund of Fund
+2108,PGIM India Healthcare Fund Reg (G),153040,PGIM India Healthcare Fund
+2109,PGIM India Large and Mid cap Fund Reg (G),152383,PGIM India Large and Midcap Fund
+2110,PGIM India Large Cap Fund Reg (G),138308,PGIM India Large Cap Fund
+2111,PGIM India Liquid Fund (G),138288,PGIM India Liquid Fund
+2112,PGIM India Midcap Fund Reg (G),125305,PGIM India Midcap Fund
+2113,PGIM India Money Market Fund (G),148159,PGIM India Money Market Fund
+2114,PGIM India Multi Asset Allocation Fund Reg (G),153988,PGIM India Multi Asset Allocation Fund
+2115,PGIM India Multi Cap Fund Reg (G),152816,PGIM India Multi Cap Fund
+2116,PGIM India Overnight Fund (G),147600,PGIM India Overnight Fund
+2117,PGIM India Retirement Fund Reg (G),152538,PGIM India Retirement Fund
+2118,PGIM India Small Cap Fund Reg (G),149020,PGIM India Small Cap Fund
+2119,PGIM India Ultra Short Term Fund (G),138343,PGIM India Ultra Short Term Fund
+2120,Sundaram Infrastucture Advantage Fund Reg (G),129213,Sundaram Infrastructure Advantage Fund (Erstwhile Sundaram Capex Opportunities)
+2121,TATA BSE Sensex Index Fund Regular Plan,101746,Tata BSE Sensex Index Fund
+2122,Tata Nifty 50 Index Fund Regular Plan,101659,Tata Nifty 50 Index Fund
+2123,UTI Balanced Hybrid Fund (G),154630,UTI Balanced Hybrid Fund
+2124,UTI Dividend Yield Plan (G),103026,UTI - Dividend Yield Fund
+2125,UTI Gilt Fund with 10 year Constant Duration Reg (G),150409,UTI 10 year Constant Maturity Gilt Fund
+2126,UTI Nifty 500 Index Fund (G),154603,UTI Nifty 500 Index Fund
