@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 
 import ui
 from core.factsheet_pdf import build_pdf
-from core.funds import load_funds, nav_history, nav_or_none
+from core.funds import asset_mix, load_funds, nav_history, nav_or_none
 from shared_functions import display_amount, get_lumpsum_inv_ret, get_sip_inv_ret
 
 RANK_BY = {"1_YEAR_RETURN": "1-year return", "SHARPE": "Sharpe ratio", "FUND_RATING": "Rating", "AUM": "Fund size"}
@@ -59,23 +59,17 @@ headline = [("1-year return", pct(fund["1_YEAR_RETURN"])), ("3-year return", pct
             ("5-year return", pct(fund["5_YEAR_RETURN"])), ("Rating", stars(fund["FUND_RATING"])),
             ("Fund size", crore(fund["AUM"])), ("Expense ratio", pct(fund["EXPENSE"]))]
 if debt:
-    parts = [("Sovereign", fund["SOV_RATED_DEBT"]), ("AAA rated", fund["AAA_RATED_DEBT"]),
-             ("AA rated", fund["AA_RATED_DEBT"]), ("A rated", fund["A_RATED_DEBT"]),
-             ("Cash and others", fund["CASH"] + fund["BIG"])]
     risk = [("Yield to maturity", pct(fund["YTM"])), ("Modified duration", ui.show(fund["MODIFIED_DURATION"])),
             ("Sovereign and AAA", pct(fund["SOV_RATED_DEBT"] + fund["AAA_RATED_DEBT"])),
             ("AA and A", pct(fund["AA_RATED_DEBT"] + fund["A_RATED_DEBT"]))]
 else:
-    parts = [("Large cap", fund["LARGE_CAP"]), ("Mid cap", fund["MID_CAP"]), ("Small cap", fund["SMALL_CAP"]),
-             ("Gold", fund["GOLD_PCT"]), ("Foreign", fund["GLOBAL_EQUITY_PCT"]),
-             ("Debt and cash", fund["DEBT_PCT"] + fund["CASH"])]
     risk = [("30-day return", pct(fund["30_DAY_RETURN"])), ("3-month return", pct(fund["3_MONTH_RETURN"])),
             ("6-month return", pct(fund["6_MONTH_RETURN"])), ("Volatility", pct(fund["VOLATILITY"])),
             ("Sharpe ratio", ui.show(fund["SHARPE"])), ("Sortino ratio", ui.show(fund["SORTINO"])),
             ("Alpha", ui.show(fund["ALPHA"])), ("Beta", ui.show(fund["BETA"])),
             ("R-squared", ui.show(fund["RSQUARED"])), ("Information ratio", ui.show(fund["INFO Ratio"])),
             ("Price to earnings", ui.show(fund["PRICE_TO_EARNINGS"])), ("Price to book", ui.show(fund["PRICE_TO_BOOK"]))]
-mix = [(name, v, colour) for (name, v), colour in zip(parts, ui.MIX) if v > 0]
+mix = [(name, v, colour) for (name, v), colour in zip(asset_mix(fund), ui.MIX) if abs(v) >= 0.005]
 risk_title = "Quality and duration" if debt else "Risk and valuation"
 
 launched = fund["LAUNCH DATE"]

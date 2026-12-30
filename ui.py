@@ -279,17 +279,19 @@ def kpis(items):
         f"<div><span>{escape(k)}</span><b>{escape(str(v))}</b></div>" for k, v in items) + "</div>")
 
 
-MIX = ["#2F7D32", "#2F6DB5", "#C7661A", "#E0B12E", "#7A4E9E", "#8FA398"]
+MIX = ["#2F7D32", "#2F6DB5", "#C7661A", "#E0B12E", "#7A4E9E", "#2A9D9A", "#8FA398", "#B8507A"]
 
 
 def doughnut(items, label, value):
-    """Asset mix as a doughnut, with a figure in the middle. items: [(name, percent, colour)]."""
+    """Asset mix as a doughnut, with a figure in the middle. items: [(name, percent, colour)].
+    Negative shares (money the fund owes) can't be drawn, so they appear only in the key."""
     import plotly.graph_objects as go
 
+    drawn = [i for i in items if i[1] > 0]
     fig = go.Figure(go.Pie(
-        labels=[k for k, _, _ in items], values=[v for _, v, _ in items], hole=0.66, sort=False, direction="clockwise",
-        marker=dict(colors=[c for _, _, c in items], line=dict(color="#fff", width=2)), textinfo="none",
-        customdata=[f"{v:.2f}%" for _, v, _ in items], hovertemplate="%{label}: %{customdata}<extra></extra>"))
+        labels=[k for k, _, _ in drawn], values=[v for _, v, _ in drawn], hole=0.66, sort=False, direction="clockwise",
+        marker=dict(colors=[c for _, _, c in drawn], line=dict(color="#fff", width=2)), textinfo="none",
+        customdata=[f"{v:.2f}%" for _, v, _ in drawn], hovertemplate="%{label}: %{customdata}<extra></extra>"))
     fig.update_layout(
         height=270, margin=dict(l=0, r=0, t=6, b=6), paper_bgcolor="rgba(0,0,0,0)", showlegend=False,
         font=dict(family="Barlow, sans-serif", color="#10231B"), hoverlabel=dict(bgcolor="#0B1F17", font_color="#fff"),

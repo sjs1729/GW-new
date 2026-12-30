@@ -94,11 +94,13 @@ def doughnut(p, x, y, w, h, mix, label, value):
     if not mix:
         p.put(x, y + h / 2 - 2, "No data to show.", 8, "", GREY, w, "C")
         return
-    size, total, angle = min(44, h - 9 - 4.1 * len(mix)), sum(v for _, v, _ in mix), 0
+    size, total, angle = min(44, h - 9 - 4.1 * len(mix)), sum(v for _, v, _ in mix if v > 0), 0
     cx, cy = x + w / 2, y + 3 + size / 2
     p.set_draw_color(255, 255, 255)
     p.set_line_width(0.4)
     for _, v, colour in mix:
+        if v <= 0:  # money the fund owes: listed in the key only
+            continue
         sweep = 360 * v / total
         p.set_fill_color(*rgb(colour))
         steps = max(int(sweep / 2), 2)

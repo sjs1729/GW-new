@@ -54,3 +54,22 @@ def nav_history(code, start=None, end=None):
         st.info("There isn't enough NAV history for these dates. Try an earlier start date or another fund.")
         return None
     return nav
+
+
+def asset_mix(fund):
+    """[(name, percent)] for one fund. The shares add up to 100, counting any negative ones.
+
+    LARGE_CAP, MID_CAP and SMALL_CAP don't match EQUITY_PCT, so they only decide how EQUITY_PCT is split.
+    CASH is already inside the debt, foreign and other shares, so it isn't added for these funds.
+    """
+    if fund["SCHEME_TYPE"] == "Debt":
+        return [("Sovereign", fund["SOV_RATED_DEBT"]), ("AAA rated", fund["AAA_RATED_DEBT"]),
+                ("AA rated", fund["AA_RATED_DEBT"]), ("A rated", fund["A_RATED_DEBT"]),
+                ("Cash and others", fund["CASH"] + fund["BIG"])]
+    caps = fund[["LARGE_CAP", "MID_CAP", "SMALL_CAP"]].clip(lower=0)
+    scale = fund["EQUITY_PCT"] / caps.sum() if caps.sum() > 0 else 0
+    return [("Large cap", caps["LARGE_CAP"] * scale), ("Mid cap", caps["MID_CAP"] * scale),
+            ("Small cap", caps["SMALL_CAP"] * scale), ("Gold", fund["GOLD_PCT"]),
+            ("Foreign", fund["GLOBAL_EQUITY_PCT"]), ("Debt", fund["DEBT_PCT"]),
+            ("Cash and others", fund["OTHER_PCT"]),
+            ("Equity, size not given", 0 if scale else fund["EQUITY_PCT"])]
