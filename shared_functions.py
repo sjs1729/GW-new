@@ -735,7 +735,7 @@ def generate_pdf_report( retirement_dict, df_goals, df_ret_income, retirement_as
 
 
         #pdf.rect(chart_x0, chart_y0 - chart_height , chart_width, chart_height )
-        if RetScore > 0:
+        if (retirement_assets['Networth'] > 0).any():
             pos_max = retirement_assets[retirement_assets['Networth'] > 0]['Networth'].max()
         else:
             pos_max = 0

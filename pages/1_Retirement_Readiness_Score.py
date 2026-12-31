@@ -4,7 +4,7 @@ import pandas as pd
 import streamlit as st
 
 import ui
-from core.retirement import INFLATION_STOPS_AT, assess
+from core.retirement import assess
 from shared_functions import display_amount, generate_pdf_report
 
 FREQUENCIES = {0: "One time", 1: "Every year", **{n: f"Every {n} years" for n in range(2, 11)}}
@@ -61,7 +61,7 @@ with left:
         raise_pct = st.number_input("Yearly increase in income (%)", 0.0, 20.0, 4.0, 0.1)
         expense = money_input("Yearly expenses (₹)", 800000, help="Add irregular expenses below.")
         inflation = st.number_input("Inflation (% a year)", 0.0, 50.0, 4.0, 0.1,
-                                    help=f"Applied to your expenses until age {INFLATION_STOPS_AT}.")
+                                    help="Applied to your expenses every year of the plan.")
         savings = money_input("Current savings (₹)", 7500000,
                               help="Deposits, funds, shares, jewellery, and property other than the home you live in.")
         rate = round(st.number_input("Expected return on savings (% a year)", 0.0, 50.0, 8.0, 0.1), 2)
@@ -82,7 +82,7 @@ def report():
     yearly["Networth"] /= 100000
     return generate_pdf_report({
         "Name": latin(name), "Age": age, "RetAge": retire_in, "PlanAge": plan_till, "AnnInc": income, "AnnExp": expense,
-        "AnnHikPct": raise_pct, "ExpCapAge": INFLATION_STOPS_AT, "Corpus": savings, "TermCorp": leave, "Cagr": rate,
+        "AnnHikPct": raise_pct, "ExpCapAge": plan_till, "Corpus": savings, "TermCorp": leave, "Cagr": rate,
         "Inflation": inflation, "RetScore": r["score"], "FundShort": r["shortfall"], "SIPNeed": r["monthly_sip"],
         "OptXIRR": r["needed_return"]}, frame(expenses, "Inflation_Pct"), frame(incomes, "Increment_Pct"), yearly)
 
@@ -94,10 +94,10 @@ def latin(text):
 
 with right:
     ui.section("Your score")
-    if r["score"] == 100:
+    if r["runs_short_at"] is None:
         message = f"Your savings are on track to last until age {plan_till}."
     else:
-        message = f"Your savings could run short at age {r['lasts_until']}, {plan_till - r['lasts_until']} years early."
+        message = f"Your savings could run short at age {r['runs_short_at']}. Your plan runs to age {plan_till}."
     rows = []
     if r["shortfall"] is not None and r["shortfall"] > 0:
         rows.append(("Extra savings needed today", display_amount(r["shortfall"])))
@@ -112,8 +112,15 @@ with right:
         st.download_button("Download report (PDF)", report, f"Retirement_Score_{latin(name)}.pdf", "application/pdf",
                            type="primary", on_click="ignore")
     ui.section("Savings by age")
-    lines = r["table"].rename(columns={"Savings": f"Savings at {rate:g}%", "At needed return": f"Savings at {r['needed_return']}%"})
+    lines = r["table"].drop(columns=["Income", "Flag"])
+    if r["needed_return"] == rate and "At needed return" in lines:
+        lines = lines.drop(columns="At needed return")  # same as the savings line, so draw it once
+    lines = lines.rename(columns={"Savings": f"Savings at {rate:g}%", "At needed return": f"Savings at {r['needed_return']}%"})
     ui.money_chart(lines[[c for c in lines if c != "Expenses"] + ["Expenses"]], "Age", 360)
+    with st.expander("Year by year"):
+        ui.year_table(r["table"][["Income", "Expenses", "Savings", "Flag"]])
+        st.caption("In ₹ lakh. Savings are at the end of the year. Red: below zero. "
+                   "Amber: less than next year's expenses. Green: enough for next year.")
     st.caption("Consult your Financial Advisor for specific guidance.")
 
 ui.page_end()

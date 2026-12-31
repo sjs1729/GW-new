@@ -152,6 +152,15 @@ CSS = """
 [data-testid="stNumberInputContainer"] button { min-width:44px; }
 [data-testid="stPills"] button, [data-testid="stButtonGroup"] button { min-height:44px; padding:0 18px; }
 
+/* retirement: year-by-year table */
+.gw-years { max-height:420px; overflow:auto; }
+.gw-years table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
+.gw-years th, .gw-years td { text-align:center !important; padding:8px 4px; border-bottom:1px solid #DDE2D6; }
+.gw-years th { position:sticky; top:0; background:#EDEFE6; font-weight:600; }
+.gw-flag { display:inline-block; min-width:56px; padding:2px 6px; border-radius:999px; font-size:12px; font-weight:600; }
+.gw-flag.red { background:#C62828; color:#fff; }
+.gw-flag.amber { background:#FFC24B; color:#0B1F17; }
+.gw-flag.green { background:#2F7D32; color:#fff; }
 /* narrow screens: every menu item visible, three to a row */
 @media (max-width:760px) {
   .st-key-gw_header > * { flex:1 1 100% !important; width:100% !important; }
@@ -309,6 +318,16 @@ def table(df, total=False):
         cells = "".join(f'<td data-label="{escape(str(c))}">{escape(str(v))}</td>' for c, v in zip(df.columns, row))
         body += f'<tr class="{"total" if total and n == len(df) - 1 else ""}">{cells}</tr>'
     st.html(f'<table class="gw-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>')
+
+
+def year_table(df):
+    """Retirement plan by age: amounts in ₹ lakh, with a coloured flag. Everything is centred."""
+    head = "".join(f"<th>{escape(c)}</th>" for c in ["Age", *df.columns])
+    body = "".join(
+        f"<tr><td>{age}</td>" + "".join(f"<td>{v / 100000:,.2f}</td>" for v in row[:-1])
+        + f'<td><span class="gw-flag {row[-1].lower()}">{row[-1]}</span></td></tr>'
+        for age, *row in df.itertuples())
+    st.html(f'<div class="gw-years" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def heat_colour(v):
